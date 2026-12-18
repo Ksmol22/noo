@@ -1,0 +1,7 @@
+SELECT r.status, r.wait_type, r.blocking_session_id,
+       r.cpu_time, r.logical_reads,
+       r.total_elapsed_time / 1000 AS segundos,
+       SUBSTRING(t.text, r.statement_start_offset / 2 + 1, 300) AS parte_actual
+FROM sys.dm_exec_requests r
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.session_id = 71;
